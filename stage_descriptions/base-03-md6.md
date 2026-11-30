@@ -57,20 +57,32 @@ In previous stages, you printed the message content directly to stdout. Now that
 
 ### Tests
 
-The tester will create a file (e.g., `apple.py`) and execute your program like this:
+The tester will create a file (e.g., `apple.py`) with a generated marker in its contents and execute your program like this:
 
 ```bash
 $ ./your_program.sh -p "What is the content of apple.py? Print exact file contents without backticks."
 <file contents>
 ```
 
+For this case, the tester uses the API's tool-choice controls to request your advertised Read tool and disable parallel tool calls. The live LLM still generates the tool-call arguments; the tester does not supply a scripted response. Your program must print the complete file, including its marker.
+
+The tester will also run a text-only prompt with tool use disabled:
+
+```bash
+$ ./your_program.sh -p "Reply with text-workspace-apple-123. Do not use any tools."
+text-workspace-apple-123
+```
+
 The tester will verify that:
 - When the LLM requests a `Read` tool call, the output matches the exact file contents
-- When the LLM does not request a tool call, the output is the LLM's text response
+- When the LLM does not request a tool call, your program prints its text response containing the requested token
+- Both prompts reach the live LLM
 - Your program exits with code `0`
 
 ### Notes
 
 - In later stages, you'll send the tool results back to the model (instead of printing them) as part of the "agent loop" that drives Claude Code.
 - For this stage, you only need to print the result of the first tool call. We'll get to handling multiple tool calls in later stages.
+- Treat both a missing `tool_calls` array and an empty array as a text-only response.
+- You don't need to add `tool_choice` to your code; the tester applies these controls when forwarding the requests to the LLM.
 - For a complete reference of the response structure, see the [OpenRouter API Specification](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion).

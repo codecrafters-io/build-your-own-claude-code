@@ -59,21 +59,25 @@ The structure consists of the following fields:
 The tester will execute your program like this:
 
 ```bash
-$ ./your_program.sh -p "How many tools are available to you in this request? Number only."
-1
+$ ./your_program.sh -p "Reply with workspace-apple-123. Do not use any tools."
+workspace-apple-123
 ```
 
 The tester will verify that:
 
-- Your program outputs a positive number
+- Your request advertises a Read tool with a non-empty name and description
+- The tool's parameter schema is an object with a required string file path parameter
+- Your program prints the token requested in the prompt (the token changes between tests)
 - Your program exits with exit code `0`
 
 ### Notes
 
-- You can choose any reasonable name for the `Read` tool. The tester will only perform end-to-end tests by checking the LLM's response. For example, any of the following names is valid:
+- You can choose any reasonable name for the `Read` tool. If the name differs from the examples below, its description must clearly say that it reads a file. For example, any of the following names is valid:
   - `Read`
   - `read`
   - `read_file`
   - `ReadFile`, etc.
+- File path parameter names such as `file_path`, `path`, and `filePath` are accepted. The parameter must be listed in `required` and have type `string`.
+- The tester forwards your request to the live LLM and inspects the advertised schema. It does not ask the LLM to count or describe its tools.
 - For this stage, you only need to advertise the `Read` tool's availability in the request. We'll handle tool calls in later stages.
 - See the [OpenRouter API Specification for Tools](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion#body-tools) for the full API documentation on how to include tools in your request.
