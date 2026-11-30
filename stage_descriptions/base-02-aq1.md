@@ -67,7 +67,7 @@ The tester will verify that:
 
 - Your request advertises a Read tool with a non-empty name and description
 - The tool's parameter schema is an object with a required string file path parameter
-- Your program prints the token requested in the prompt (the token changes between tests)
+- Your program prints the LLM's actual text response
 - Your program exits with exit code `0`
 
 ### Notes
@@ -79,5 +79,6 @@ The tester will verify that:
   - `ReadFile`, etc.
 - File path parameter names such as `file_path`, `path`, and `filePath` are accepted. The parameter must be listed in `required` and have type `string`.
 - The tester forwards your request to the live LLM and inspects the advertised schema. It does not ask the LLM to count or describe its tools.
+- Tool use is disabled for this exchange. The tester records the live reply and checks that stdout matches its text, allowing the model's wording to vary. You don't need to add `tool_choice` to your code.
 - For this stage, you only need to advertise the `Read` tool's availability in the request. We'll handle tool calls in later stages.
 - See the [OpenRouter API Specification for Tools](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion#body-tools) for the full API documentation on how to include tools in your request.

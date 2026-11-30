@@ -60,7 +60,7 @@ In previous stages, you printed the message content directly to stdout. Now that
 The tester will create a file (e.g., `apple.py`) with a generated marker in its contents and execute your program like this:
 
 ```bash
-$ ./your_program.sh -p "What is the content of apple.py? Print exact file contents without backticks."
+$ ./your_program.sh -p "What is the content of /tmp/workspace-apple-123/apple.py? Print exact file contents without backticks."
 <file contents>
 ```
 
@@ -75,7 +75,7 @@ text-workspace-apple-123
 
 The tester will verify that:
 - When the LLM requests a `Read` tool call, the output matches the exact file contents
-- When the LLM does not request a tool call, your program prints its text response containing the requested token
+- When the LLM does not request a tool call, stdout matches the LLM's actual text response
 - Both prompts reach the live LLM
 - Your program exits with code `0`
 
@@ -85,4 +85,5 @@ The tester will verify that:
 - For this stage, you only need to print the result of the first tool call. We'll get to handling multiple tool calls in later stages.
 - Treat both a missing `tool_calls` array and an empty array as a text-only response.
 - You don't need to add `tool_choice` to your code; the tester applies these controls when forwarding the requests to the LLM.
+- The first file-read request selects Read. Existing agent loops can continue with normal tool selection after that result.
 - For a complete reference of the response structure, see the [OpenRouter API Specification](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion).
