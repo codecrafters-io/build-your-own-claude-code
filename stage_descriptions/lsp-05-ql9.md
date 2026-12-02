@@ -9,9 +9,9 @@ in files it hasn't edited.
 
 ### Expected feedback
 
-Before each model request, any newly available, current diagnostics must reach
-the model through the latest tool result. Each diagnostic needs its relative
-file path, message, and one-based start line and character. For example:
+Before each model request, read queued notifications and append any new, current
+diagnostics returned by that read to the latest tool result. Each diagnostic
+needs its relative file path, message, and one-based start line and character. For example:
 
 ```text
 <new-diagnostics>The following new diagnostic issues were detected:
@@ -127,7 +127,8 @@ $ ./your_program.sh -p "Change pricing.total to return a Price TypedDict with an
 
 The tester will verify that:
 
-- Every current diagnostic the server published, for any file, reaches the model with its file, message, and 1-based line and character
+- Current diagnostics returned by a completed notification read reach the model with their own file, message, and 1-based line and character
+- Unchanged issues are not appended again to later tool results; existing conversation history can remain
 - No diagnostic from a report for an older version reaches the model
 - Both lookups run, in either order, before the first Write
 - A references lookup runs after the last Write, and its result matches the edited files
@@ -137,11 +138,17 @@ The tester will verify that:
 
 The tester will also run this prompt against a server that sends stale reports and current reports without a `version`. Its `pricing.py` has a comment line above `def total`, so the definition is not on line 1.
 
+A separate live case asks for a definition lookup without edits. The server
+publishes a diagnostic with a message generated for that run. The tester checks
+that this message reaches an outgoing model request as tool feedback, with its
+file and position. This verifies diagnostic delivery even when the migration
+succeeds without intermediate type errors.
+
 ### Notes
 
 - Await asynchronous `notifications` calls before sending the next model request.
 - Write's own result stays as it was. Diagnostics reach the model through a later tool result instead.
-- A report can arrive after the model request that followed its change. Your agent reads it before the next request.
+- A report published after your last queue read is collected on a later turn. It is not required in a model request sent before that later read.
 - The model chooses its own edits, so a run may or may not hit a type error. You don't need to introduce errors yourself.
 
 [example]: https://github.com/codecrafters-io/build-your-own-claude-code/tree/main/extension_designs/lsp_exercise
