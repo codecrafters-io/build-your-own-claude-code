@@ -63,11 +63,17 @@ The tester will verify that:
 
 - The three lookups' tool results point to `pricing.py`, then `discounts.py`, then `pricing.py` again
 - Each Write sends `checkout.py` with a higher version than the last
-- `checkout.py` on disk ends with the `pricing` import
+- `checkout.py` on disk ends with `invoice_total` bound to `pricing.total`, and `checkout_total()` still returns integer `500`
 - The server's copy of every open document matches the file on disk
 - Your program exits with code `0`
 
-The tester will also run a prompt that writes `checkout.py` before any lookup, so the Write has to send `didOpen`.
+The tester will also run a prompt that writes `checkout.py` before any lookup, so
+the Write has to send `didOpen`. This case ends with `invoice_total` bound to
+`discounts.total`, and `checkout_total()` returning integer `450`.
+
+Formatting and the final newline may differ from the original source. The caller
+must still use `invoice_total` with price `250` and quantity `2` and return its
+result. The server's copy must match the exact text saved on disk.
 
 ### Notes
 
