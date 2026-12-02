@@ -38,7 +38,9 @@ Their version determines whether the contents are current:
 The latest current report replaces the previous report for that file. An empty
 `diagnostics` array clears its earlier issues. Only issues absent from those last
 shown for that file should be appended to a tool result. Unchanged issues must
-not be repeated on every turn.
+not be repeated on every turn. If a completed queue read clears an issue and a
+later read reports it again, it is new again, even if no model request occurred
+between those reads.
 
 ### Feedback during a migration
 

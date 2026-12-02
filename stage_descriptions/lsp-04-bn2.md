@@ -49,6 +49,8 @@ The version tells the server which copy is newest, so each change must use a
 higher number than the last. The next Write to `checkout.py` sends version 3.
 
 The model should use Write for edits so they reach the language server.
+A completed notification means its text has been sent; the server can still be
+analyzing it. You do not need to wait for analysis before the next successful Write.
 
 ### Tests
 

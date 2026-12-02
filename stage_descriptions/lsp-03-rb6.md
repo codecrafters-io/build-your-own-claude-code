@@ -106,7 +106,8 @@ these two locations identify separate calls in `reports.py`:
 
 The full result also includes imports, the declaration in `pricing.py`, and
 uses in `checkout.py`. Reference locations can describe any of these; each
-must remain represented in the tool result.
+must remain represented in the tool result. Keep each file associated with its own
+positions, and do not add locations the server did not return.
 
 ### Tests
 
@@ -124,6 +125,8 @@ The tester will verify that:
 - Your program exits with code `0`
 
 The tester will also run this prompt against a server that returns an empty array.
+That result must indicate that no references were found; a nonempty cached list
+will not pass.
 
 ### Notes
 

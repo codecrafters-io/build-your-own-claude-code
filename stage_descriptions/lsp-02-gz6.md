@@ -114,13 +114,13 @@ The tester will verify that:
 
 - Your program sends `textDocument/didOpen` for `checkout.py`, then `textDocument/definition` at position 4:11
 - The tool result for that call names `pricing.py` at line 1, character 5, with the matching `tool_call_id`
-- Read returns the complete contents of `pricing.py` to the model
+- Read returns every source line of `pricing.py` to the model; headers, line numbers, and result envelopes are allowed
 - Your program exits with code `0`
 
 ### Notes
 
 - The LSP tool's path argument is `filePath`, not `file_path` as in Read.
-- Await asynchronous client calls so the opening notification completes before the request.
+- Await asynchronous client calls so the opening notification completes before the request. Independent lookups may run concurrently, with each result returned under its own `tool_call_id`.
 - A definition lookup can also return several locations, no location, or a server error. We won't deal with those in this extension.
 - The protocol defines [positions][position], [document opening][did-open], and [definition requests][definition].
 
