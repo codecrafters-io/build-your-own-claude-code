@@ -148,6 +148,7 @@ succeeds without intermediate type errors.
 
 ### Notes
 
+- The tester supplies the current `pricing.total` definition position as model context, so the post-edit lookup does not depend on counting source lines. Your agent still executes the model's LSP call and returns the real server result.
 - Await asynchronous `notifications` calls before sending the next model request.
 - Write's own result stays as it was. Diagnostics reach the model through a later tool result instead.
 - A report published after your last queue read is collected on a later turn. It is not required in a model request sent before that later read.
